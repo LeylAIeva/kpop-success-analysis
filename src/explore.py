@@ -1,0 +1,17 @@
+import pandas as pd
+
+df = pd.read_csv("data/raw/kpop_group_debut_astrology.csv")
+
+
+
+cols = ["group_name", "group_type", "physical_sales",
+        "music_show_awards", "end_year_awards", "debut_date"]
+
+small = df[cols]
+
+
+
+df["debut_date"] = pd.to_datetime(df["debut_date"])
+df["debut_year"] = df["debut_date"].dt.year
+main= df[cols]
+print(main)

@@ -21,3 +21,4 @@ before = len(main)
 main = main[main["physical_sales"] > 0]
 
 print(before, len(main))
+main.to_csv("data/processed/groups_clean.csv", index=False)

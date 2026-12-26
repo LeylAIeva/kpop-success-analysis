@@ -106,7 +106,7 @@ GROUP BY group_type
 ORDER BY median_sales DESC;
 
 
---- nth gen
+--- perioddd
 SELECT CASE 
         WHEN debut_year<2012 THEN 'first'
         WHEN debut_year>2012 AND debut_year<2017 THEN 'second'

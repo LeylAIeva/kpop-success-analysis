@@ -31,7 +31,8 @@ Median physical sales: boy groups about 1.64M, girl groups about 0.58M (about 2.
 | 2018 and later | 66 | 6 | 17.75 | 114 |
 
 The relative gap is larger in newer periods, but the absolute gap does not grow steadily.
-
+**4. Is debut year related to success?**
+The rank correlations of debut year with music show wins and with YouTube views were negative: newer groups tend to rank lower. Excluding older top-selling groups changed the year–sales correlation, but not the year–awards or year–views results. These are cumulative totals, so newer groups have had less time to collect them.
 ## Limitations
 
 - Correlation does not show causation.

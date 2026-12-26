@@ -94,3 +94,27 @@ SELECT group_type,
 FROM groups
 GROUP BY group_type
 ORDER BY median_sales DESC;
+
+SELECT group_name, debut_year FROM groups LIMIT 5;
+SELECT CASE 
+        WHEN debut_year<2012 THEN 'first'
+        WHEN debut_year>2012 AND debut_year<2017 THEN 'second'
+        ELSE 'last'
+       END AS period,
+       COUNT(*) AS group_count,
+       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY music_show_awards) AS median_awards,
+       PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY music_show_awards) AS p75_awards,
+MAX(music_show_awards) AS max_awards
+FROM groups
+GROUP BY period
+ORDER BY period;
+
+SELECT company,
+       COUNT(*) FILTER (WHERE group_type = 'Boy Group') AS boy_groups,
+       COUNT(*) FILTER (WHERE group_type = 'Girl Group') AS girl_groups,
+       COUNT(*) AS total_groups,
+       SUM(physical_sales) AS total_sales,
+       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY physical_sales) AS median_sales
+FROM groups
+GROUP BY company
+ORDER BY total_sales DESC;
